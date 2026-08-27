@@ -1,0 +1,3 @@
+cd /d D:\rag-chatbot\backend
+venv\Scripts\activate
+pip freeze > requirements.txt
