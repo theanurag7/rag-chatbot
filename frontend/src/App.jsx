@@ -28,7 +28,7 @@ function App() {
       });
       setUploadStatus(res.data.message);
       setDocumentId(res.data.document_id);
-      setMessages([]); // clear old chat when a new doc is uploaded
+      setMessages([]);
     } catch (err) {
       setUploadStatus("Upload failed: " + err.message);
     }
