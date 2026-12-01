@@ -14,7 +14,7 @@ load_dotenv()
 gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
-pinecone_index = pc.Index("rag-chatbot")  # must match the index name you created
+pinecone_index = pc.Index("rag-chatbot")
 
 app = FastAPI()
 
@@ -44,7 +44,6 @@ def embed_texts(texts: list[str]) -> np.ndarray:
 
 
 def sanitize_id(filename: str) -> str:
-    # Pinecone namespaces must be simple strings — strip spaces/special chars
     return "".join(c if c.isalnum() else "_" for c in filename)
 
 
@@ -65,8 +64,6 @@ async def upload_pdf(file: UploadFile = File(...)):
     chunks = chunk_text(full_text)
     vectors = embed_texts(chunks)
 
-    # Upsert into Pinecone, using document_id as the namespace
-    # so each document's chunks stay isolated from others
     upsert_data = [
         {
             "id": f"{document_id}-{i}",
